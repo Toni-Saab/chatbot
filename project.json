@@ -1,0 +1,37 @@
+{
+  "name": "chatbot-next-ts-zustand",
+  "root": ".",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/next:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/chatbot-next-ts-zustand"
+      },
+      "configurations": {
+        "production": {}
+      }
+    },
+    "serve": {
+      "executor": "@nx/next:server",
+      "defaultConfiguration": "development",
+      "options": {
+        "dev": true,
+        "port": 3000,
+        "buildTarget": "chatbot-next-ts-zustand:build"
+      },
+      "configurations": {
+        "development": {
+          "dev": true,
+          "port": 3000
+        },
+        "production": {
+          "dev": false,
+          "port": 3000
+        }
+      }
+    }
+  }
+}
